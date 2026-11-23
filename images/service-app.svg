@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-labelledby="t">
+<title id="t">A web application dashboard with a bar chart, a booking calendar and a status toggle</title>
+<rect x="20" y="30" width="380" height="250" rx="14" fill="#ffffff"/>
+<rect x="20" y="30" width="86" height="250" rx="14" fill="#0d1b14"/>
+<rect x="34" y="52" width="58" height="10" rx="5" fill="#f5b800"/>
+<rect x="34" y="80" width="46" height="8" rx="4" fill="#34483d"/>
+<rect x="34" y="100" width="52" height="8" rx="4" fill="#34483d"/>
+<rect x="34" y="120" width="40" height="8" rx="4" fill="#34483d"/>
+<rect x="124" y="46" width="130" height="92" rx="10" fill="#eef2ef"/>
+<g fill="#0a8f4f">
+<rect x="138" y="100" width="16" height="26" rx="3"/>
+<rect x="162" y="86" width="16" height="40" rx="3"/>
+<rect x="186" y="72" width="16" height="54" rx="3"/>
+<rect x="210" y="92" width="16" height="34" rx="3" fill="#f5b800"/>
+</g>
+<rect x="138" y="58" width="56" height="8" rx="4" fill="#9fb0a6"/>
+<rect x="268" y="46" width="118" height="92" rx="10" fill="#eef2ef"/>
+<g fill="#c3cdc7">
+<rect x="280" y="76" width="14" height="14" rx="3"/><rect x="300" y="76" width="14" height="14" rx="3"/><rect x="320" y="76" width="14" height="14" rx="3"/><rect x="340" y="76" width="14" height="14" rx="3"/><rect x="360" y="76" width="14" height="14" rx="3"/>
+<rect x="280" y="96" width="14" height="14" rx="3"/><rect x="300" y="96" width="14" height="14" rx="3" fill="#0a8f4f"/><rect x="320" y="96" width="14" height="14" rx="3"/><rect x="340" y="96" width="14" height="14" rx="3"/><rect x="360" y="96" width="14" height="14" rx="3" fill="#f5b800"/>
+<rect x="280" y="116" width="14" height="14" rx="3"/><rect x="300" y="116" width="14" height="14" rx="3"/><rect x="320" y="116" width="14" height="14" rx="3" fill="#0a8f4f"/>
+</g>
+<rect x="280" y="56" width="50" height="8" rx="4" fill="#9fb0a6"/>
+<rect x="124" y="152" width="262" height="30" rx="8" fill="#e9f7ef"/>
+<circle cx="142" cy="167" r="7" fill="#0a8f4f"/>
+<rect x="158" y="162" width="100" height="8" rx="4" fill="#0d1b14"/>
+<rect x="340" y="158" width="36" height="18" rx="9" fill="#0a8f4f"/><circle cx="367" cy="167" r="6" fill="#fff"/>
+<rect x="124" y="190" width="262" height="30" rx="8" fill="#eef2ef"/>
+<circle cx="142" cy="205" r="7" fill="#f5b800"/>
+<rect x="158" y="200" width="80" height="8" rx="4" fill="#0d1b14"/>
+<rect x="340" y="196" width="36" height="18" rx="9" fill="#c3cdc7"/><circle cx="349" cy="205" r="6" fill="#fff"/>
+<rect x="124" y="228" width="262" height="30" rx="8" fill="#eef2ef"/>
+<circle cx="142" cy="243" r="7" fill="#0a8f4f"/>
+<rect x="158" y="238" width="112" height="8" rx="4" fill="#0d1b14"/>
+<rect x="340" y="234" width="36" height="18" rx="9" fill="#0a8f4f"/><circle cx="367" cy="243" r="6" fill="#fff"/>
+</svg>

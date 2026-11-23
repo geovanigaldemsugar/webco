@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nia Campbell Photography (sample portfolio template)</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#fafafa;--ink:#141414;--mute:#6b6b6b;--acc:#2b5cff}
+body{background:var(--bg);color:var(--ink)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem}
+nav{display:flex;gap:1.6rem;font-size:.9rem;color:var(--mute)}
+.hero{padding:3rem 0 1rem}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;letter-spacing:-.03em;max-width:14ch}
+.hero p{color:var(--mute);max-width:46ch;font-size:1.1rem;margin-top:1rem}
+.work{padding-top:2rem}
+.masonry{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.masonry .ph{border-radius:10px}
+.masonry .wide{grid-column:span 2}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.4rem}
+.sub{color:var(--mute);margin-bottom:1.6rem}
+.about{background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee}
+.avatar{max-width:300px;margin-inline:auto;width:100%}
+.svc{border-top:2px solid var(--ink);padding-top:1rem}
+.svc h3{margin-bottom:.3rem}
+.svc p{color:var(--mute);font-size:.92rem;margin:0}
+.btn.d{background:var(--ink);color:#fff}
+.contact{text-align:center}
+.contact a.big{font-size:clamp(1.3rem,3.6vw,2.2rem);font-weight:800;color:var(--acc);display:inline-block;margin:.6rem 0 1.2rem}
+footer{padding:2rem 0;color:var(--mute);font-size:.85rem;border-top:1px solid #eee}
+@media (max-width:640px){.masonry{grid-template-columns:1fr 1fr}.masonry .wide{grid-column:span 2}}
+</style>
+</head>
+<body>
+<div class="ribbon"><span>Sample portfolio template by WEBCO. Add your own photos to each slot.</span><a href="../index.html#contact" target="_top">Get a site like this →</a></div>
+<header class="top"><div class="wrap">
+  <div class="logo">Nia Campbell</div>
+  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Photography for people and places</h1>
+  <p>Portraits, weddings and brand shoots across Jamaica. Based in Kingston, available island-wide.</p>
+</div></div>
+
+<section class="work" id="work"><div class="wrap">
+  <div class="masonry">
+    <div class="ph" data-slot="Portfolio photo 1: portrait (3:4)" style="aspect-ratio:3/4;--ph-a:#f4a261;--ph-b:#c9703a"><img src="https://images.pexels.com/photos/18475652/pexels-photo-18475652.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="Portrait of a woman in golden light" loading="eager" onerror="this.remove()"></div>
+    <div class="ph" data-slot="Portfolio photo 2: wedding (1:1)" style="aspect-ratio:1/1;--ph-a:#3a6070;--ph-b:#264653"><img src="https://images.pexels.com/photos/18398510/pexels-photo-18398510.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="A couple at their wedding" loading="eager" onerror="this.remove()"></div>
+    <div class="ph" data-slot="Portfolio photo 3: landscape (4:5)" style="aspect-ratio:4/5;--ph-a:#8ecae6;--ph-b:#3f8fb0"><img src="https://images.pexels.com/photos/5008356/pexels-photo-5008356.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="A Jamaican coastline at sunrise" loading="lazy" onerror="this.remove()"></div>
+    <div class="ph wide" data-slot="Portfolio photo 4: wide shot (16:10)" style="aspect-ratio:16/10;--ph-a:#454a68;--ph-b:#2b2d42"><img src="https://images.pexels.com/photos/6597686/pexels-photo-6597686.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="A beach at sunset" loading="lazy" onerror="this.remove()"></div>
+    <div class="ph" data-slot="Portfolio photo 5: brand shoot (3:4)" style="aspect-ratio:3/4;--ph-a:#cdb4db;--ph-b:#9a7bb0"><img src="https://images.pexels.com/photos/36856671/pexels-photo-36856671.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="A product and lifestyle brand photo" loading="lazy" onerror="this.remove()"></div>
+    <div class="ph" data-slot="Portfolio photo 6: event (1:1)" style="aspect-ratio:1/1;--ph-a:#e8d9a8;--ph-b:#b89a4e"><img src="https://images.pexels.com/photos/1190295/pexels-photo-1190295.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="Guests at a live event" loading="lazy" onerror="this.remove()"></div>
+  </div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap split">
+  <div><h2>About</h2><p class="sub" style="margin-bottom:1rem">Write two or three friendly sentences about who you are, how you work and what clients can expect. Mention where you're based and which areas you travel to.</p><a class="btn d" href="#contact">Book a shoot</a></div>
+  <div class="ph round avatar" data-slot="Photo: you (square)" style="aspect-ratio:1/1;--ph-a:#2b5cff;--ph-b:#ff9a3c"><img src="https://images.pexels.com/photos/14408918/pexels-photo-14408918.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="Nia Campbell, photographer, holding a camera" loading="lazy" onerror="this.remove()"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Services</h2><p class="sub">Sample packages. Add your own.</p>
+  <div class="grid g3">
+    <div class="svc"><h3>Portraits</h3><p>Personal and professional portraits, indoors or on location.</p></div>
+    <div class="svc"><h3>Weddings &amp; events</h3><p>Full-day coverage and edited galleries.</p></div>
+    <div class="svc"><h3>Brand photography</h3><p>Product and lifestyle images for your business and website.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Let's work together</h2>
+  <a class="big" href="#contact">hello@yourname.com</a>
+  <p style="color:var(--mute)">Or message on WhatsApp: (876) 555-0100</p>
+</div></section>
+<footer><div class="wrap">© Nia Campbell Photography (sample). Website template by WEBCO.</div></footer>
+</body>
+</html>

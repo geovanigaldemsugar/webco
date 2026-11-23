@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Solid Ground Builders (sample contractor template)</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--navy:#0f2742;--yellow:#ffc20e;--steel:#e8edf3;--text:#1d2b3a}
+body{background:#fff;color:var(--text)}
+header.top{background:#fff;border-bottom:1px solid #dde4ec}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:900;font-size:1.25rem;color:var(--navy);letter-spacing:.01em}
+.logo span{background:var(--yellow);padding:0 .35rem;border-radius:4px}
+nav{display:flex;gap:1.4rem;font-weight:600;font-size:.92rem}
+.hero{background:var(--navy);color:#fff;padding:6rem 0 5rem}
+.hero h1{font-size:clamp(2.2rem,5.4vw,3.6rem);font-weight:900;margin-bottom:1rem;max-width:18ch}
+.hero p{color:#dbe5f0;max-width:48ch;font-size:1.12rem}
+.btn.y{background:var(--yellow);color:var(--navy)}
+.btn.line{border-color:#fff;color:#fff}
+.pill{display:inline-block;border:1px solid #6d89ad;color:#dbe5f0;font-size:.78rem;padding:.2rem .7rem;border-radius:999px;margin:0 .4rem .6rem 0}
+h2{font-size:clamp(1.6rem,3.4vw,2.1rem);color:var(--navy);font-weight:900;margin-bottom:.4rem}
+.sub{color:#58687a;margin-bottom:2rem}
+.svc{background:#fff;border:1px solid #dde4ec;border-radius:12px;overflow:hidden;border-bottom:4px solid var(--yellow)}
+.svc .t{padding:1rem 1.1rem 1.2rem}
+.svc h3{color:var(--navy);margin-bottom:.2rem;font-size:1.05rem}
+.svc p{color:#58687a;font-size:.92rem;margin:0}
+.work{background:var(--steel)}
+.proj{background:#fff;border-radius:12px;overflow:hidden}
+.proj .t{padding:.9rem 1.1rem 1.1rem}
+.proj h3{color:var(--navy);font-size:1rem;margin-bottom:.1rem}
+.proj p{color:#58687a;font-size:.88rem;margin:0}
+.steps .step{background:var(--steel);border-radius:12px;padding:1.4rem;position:relative;padding-top:2.6rem}
+.steps{counter-reset:s}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:16px;width:34px;height:34px;background:var(--navy);color:var(--yellow);font-weight:900;border-radius:8px;display:grid;place-items:center}
+.step h3{color:var(--navy);margin-bottom:.3rem;font-size:1.05rem}
+.step p{color:#58687a;font-size:.92rem;margin:0}
+.quote{background:var(--yellow)}
+form{background:#fff;border-radius:14px;padding:1.4rem;display:grid;gap:.8rem}
+input,select{padding:.75rem .9rem;border:1px solid #c5d0dc;border-radius:10px;font:inherit;width:100%}
+footer{background:var(--navy);color:#9fb1c5;padding:2rem 0;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="ribbon"><span>Sample template by WEBCO. Names, text and photos are placeholders.</span><a href="../index.html#contact" target="_top">Get a site like this →</a></div>
+<header class="top"><div class="wrap">
+  <div class="logo"><span>SG</span> Solid Ground Builders</div>
+  <nav><a href="#services">Services</a><a href="#projects">Projects</a><a href="#quote">Free quote</a></nav>
+</div></header>
+
+<div class="hero">
+  <div class="ph bg" style="--ph-a:#0f2742;--ph-b:#27517f"><img src="https://images.pexels.com/photos/8961526/pexels-photo-8961526.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" alt="A building crew working on a house" onerror="this.remove()"></div>
+  <div class="wrap">
+    <span class="pill">Licensed &amp; insured (edit)</span><span class="pill">Free site visits</span>
+    <h1>Quality building and repairs you can trust</h1>
+    <p>Roofing, tiling, painting and extensions for homes and businesses. Clear quotes, tidy crews, finished on time.</p>
+    <div class="row" style="margin-top:1.6rem"><a class="btn y" href="#quote">Get a free quote</a><a class="btn line" href="#services">Our services</a></div>
+  </div>
+</div>
+
+<section id="services"><div class="wrap">
+  <h2>What we do</h2><p class="sub">Replace these with the services you actually offer.</p>
+  <div class="grid g4">
+    <article class="svc"><div class="ph" data-slot="Photo: roofing job" style="aspect-ratio:4/3;--ph-a:#c9d4e0;--ph-b:#8fa5bd"><img src="https://images.pexels.com/photos/33404248/pexels-photo-33404248.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="Roofers fitting new roof sheets" loading="lazy" onerror="this.remove()"></div><div class="t"><h3>Roofing</h3><p>Repairs, re-sheeting and new roofs.</p></div></article>
+    <article class="svc"><div class="ph" data-slot="Photo: painting job" style="aspect-ratio:4/3;--ph-a:#f1e3b5;--ph-b:#d3b45a"><img src="https://images.pexels.com/photos/18369835/pexels-photo-18369835.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="A painter rolling paint onto a wall" loading="lazy" onerror="this.remove()"></div><div class="t"><h3>Painting</h3><p>Interior and exterior, clean finish.</p></div></article>
+    <article class="svc"><div class="ph" data-slot="Photo: tiled floor or bathroom" style="aspect-ratio:4/3;--ph-a:#d8e4e1;--ph-b:#9ab5af"><img src="https://images.pexels.com/photos/22589689/pexels-photo-22589689.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="A newly tiled bathroom floor" loading="lazy" onerror="this.remove()"></div><div class="t"><h3>Tiling</h3><p>Floors, bathrooms and kitchens.</p></div></article>
+    <article class="svc"><div class="ph" data-slot="Photo: extension or new build" style="aspect-ratio:4/3;--ph-a:#e3dccf;--ph-b:#b5a78e"><img src="https://images.pexels.com/photos/28885512/pexels-photo-28885512.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="A house extension under construction" loading="lazy" onerror="this.remove()"></div><div class="t"><h3>Extensions</h3><p>Add rooms, grills and carports.</p></div></article>
+  </div>
+</div></section>
+
+<section class="work" id="projects"><div class="wrap">
+  <h2>Recent projects</h2><p class="sub">Real before and after photos win more jobs than any sales pitch.</p>
+  <div class="grid g3">
+    <article class="proj"><div class="ph" data-slot="Photo: finished project 1" style="aspect-ratio:3/2;--ph-a:#d5dde6;--ph-b:#9fb0c3"><img src="https://images.pexels.com/photos/28885519/pexels-photo-28885519.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="A finished home renovation" loading="lazy" onerror="this.remove()"></div><div class="t"><h3>Family home renovation</h3><p>New roof, paint and tiling · St Andrew</p></div></article>
+    <article class="proj"><div class="ph" data-slot="Photo: finished project 2" style="aspect-ratio:3/2;--ph-a:#e6e0d3;--ph-b:#b8ac93"><img src="https://images.pexels.com/photos/6283970/pexels-photo-6283970.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="A completed kitchen and tiling job" loading="lazy" onerror="this.remove()"></div><div class="t"><h3>Kitchen and tiling</h3><p>Full refit in two weeks · Kingston</p></div></article>
+    <article class="proj"><div class="ph" data-slot="Photo: finished project 3" style="aspect-ratio:3/2;--ph-a:#dbe3dc;--ph-b:#a3b5a5"><img src="https://images.pexels.com/photos/4692281/pexels-photo-4692281.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="A new shop front and extension" loading="lazy" onerror="this.remove()"></div><div class="t"><h3>Shop front extension</h3><p>Built and finished on schedule · Spanish Town</p></div></article>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How a job runs</h2><p class="sub">A simple process builds trust.</p>
+  <div class="grid g4 steps" style="margin-top:1.8rem">
+    <div class="step"><h3>Site visit</h3><p>We look at the job and measure up.</p></div>
+    <div class="step"><h3>Written quote</h3><p>Clear price and timeline.</p></div>
+    <div class="step"><h3>Work starts</h3><p>Tidy crew, regular updates.</p></div>
+    <div class="step"><h3>Handover</h3><p>Final check with you.</p></div>
+  </div>
+</div></section>
+
+<section class="quote" id="quote"><div class="wrap split">
+  <div><h2>Get your free quote</h2><p>Tell us what you need and we'll get back to you within a day.</p></div>
+  <form onsubmit="return false">
+    <input placeholder="Your name" aria-label="Your name">
+    <input placeholder="Phone number" aria-label="Phone number">
+    <select aria-label="Job type"><option>Roofing</option><option>Painting</option><option>Tiling</option><option>Extension</option></select>
+    <button class="btn" style="background:var(--navy);color:#fff">Request quote</button>
+  </form>
+</div></section>
+<footer><div class="wrap">© Solid Ground Builders (sample). Website template by WEBCO.</div></footer>
+</body>
+</html>

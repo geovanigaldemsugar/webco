@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Blue Hill Kitchen (sample restaurant template)</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--ink:#1c1410;--chili:#c8321f;--gold:#f0b429;--leaf:#1f6b3a;--paper:#fff8ef}
+body{background:#fff;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+h1,h2,h3,.btn,nav a,.price{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header.top{background:var(--ink);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:1.3rem;font-weight:800;letter-spacing:.02em}
+.logo b{color:var(--gold)}
+nav{display:flex;gap:1.4rem;font-size:.9rem;font-weight:600}
+.hero{background:var(--ink);color:#fff;padding:6rem 0 5rem}
+.hero h1{font-size:clamp(2.2rem,5.4vw,3.8rem);font-weight:800;margin-bottom:1rem;max-width:16ch}
+.hero p{color:#f1e4d8;font-size:1.15rem;max-width:44ch}
+.btn.red{background:var(--chili);color:#fff}
+.btn.line{border-color:#fff;color:#fff}
+.tag{display:inline-block;background:var(--gold);color:var(--ink);font:700 .75rem system-ui,sans-serif;padding:.25rem .7rem;border-radius:999px;margin-bottom:1rem}
+h2{font-size:clamp(1.6rem,3.4vw,2.1rem);margin-bottom:.4rem;font-weight:800}
+.sub{color:#6d5c52;margin-bottom:2rem}
+.fav{background:#fff;border:1px solid #efe1d2;border-radius:16px;overflow:hidden}
+.fav-b{padding:1rem 1.2rem 1.3rem}
+.fav-b h3{font-size:1.1rem;margin-bottom:.2rem}
+.fav-b p{color:#7a6a60;font-size:.92rem;margin-bottom:.5rem}
+.fav .price{color:var(--chili);font-size:1.05rem}
+.menu{background:var(--paper)}
+.card{background:#fff;border:1px solid #efe1d2;border-radius:14px;padding:1.4rem}
+.card h3{font-size:1.1rem;margin-bottom:.8rem;color:var(--chili)}
+.item{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px dashed #e6d6c5}
+.item:last-child{border:0}
+.item small{display:block;color:#7a6a60;font-size:.82rem}
+.price{font-weight:800;white-space:nowrap}
+.info li{margin-bottom:.5rem}
+.band{background:var(--leaf);color:#fff;text-align:center}
+.band h2{color:#fff}
+footer{background:var(--ink);color:#bfae9f;padding:2rem 0;font:.85rem system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="ribbon"><span>Sample template by WEBCO. Names, prices and photos are placeholders.</span><a href="../index.html#contact" target="_top">Get a site like this →</a></div>
+<header class="top"><div class="wrap">
+  <div class="logo">Blue Hill <b>Kitchen</b></div>
+  <nav><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="#order">Order</a></nav>
+</div></header>
+
+<div class="hero">
+  <div class="ph bg" style="--ph-a:#2a1a12;--ph-b:#5a2a14"><img src="https://images.pexels.com/photos/27556972/pexels-photo-27556972.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" alt="Jerk chicken with rice and peas and fried plantain on a table" onerror="this.remove()"></div>
+  <div class="wrap">
+    <span class="tag">Open Mon to Sat · Kingston</span>
+    <h1>Real flavour, cooked fresh every day</h1>
+    <p>Jerk, curry and stew peas with rice, made the way you remember. Dine in, take away or order by WhatsApp.</p>
+    <div class="row" style="margin-top:1.6rem">
+      <a class="btn red" href="#order">Order on WhatsApp</a>
+      <a class="btn line" href="#menu">See the menu</a>
+    </div>
+  </div>
+</div>
+
+<section id="menu"><div class="wrap">
+  <h2>Customer favourites</h2>
+  <p class="sub">Sample dishes and prices. Replace with your own.</p>
+  <div class="grid g3">
+    <article class="fav"><div class="ph" data-slot="Photo: jerk chicken plate" style="aspect-ratio:4/3;--ph-a:#e9c9a6;--ph-b:#c98b52"><img src="https://images.pexels.com/photos/8996122/pexels-photo-8996122.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="Jerk chicken with rice and peas" loading="lazy" onerror="this.remove()"></div><div class="fav-b"><h3>Jerk chicken</h3><p>Smoky, spicy and served with rice and peas.</p><span class="price">J$1,800</span></div></article>
+    <article class="fav"><div class="ph" data-slot="Photo: curry goat plate" style="aspect-ratio:4/3;--ph-a:#f0d9a0;--ph-b:#d29a2e"><img src="https://images.pexels.com/photos/674574/pexels-photo-674574.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="Curry goat with white rice and plantain" loading="lazy" onerror="this.remove()"></div><div class="fav-b"><h3>Curry goat</h3><p>Slow cooked until tender, with white rice.</p><span class="price">J$2,200</span></div></article>
+    <article class="fav"><div class="ph" data-slot="Photo: stew peas and rice" style="aspect-ratio:4/3;--ph-a:#e6c3b0;--ph-b:#a85a3c"><img src="https://images.pexels.com/photos/30746554/pexels-photo-30746554.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="Stew peas with spinners and rice" loading="lazy" onerror="this.remove()"></div><div class="fav-b"><h3>Stew peas</h3><p>Hearty and rich, with spinners and rice.</p><span class="price">J$1,600</span></div></article>
+  </div>
+</div></section>
+
+<section class="menu"><div class="wrap">
+  <h2>Full menu</h2>
+  <p class="sub">Everything is made to order.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Mains</h3>
+      <div class="item"><div>Jerk chicken<small>Rice and peas, slaw</small></div><span class="price">J$1,800</span></div>
+      <div class="item"><div>Curry goat<small>White rice, plantain</small></div><span class="price">J$2,200</span></div>
+      <div class="item"><div>Stew peas<small>Spinners, rice</small></div><span class="price">J$1,600</span></div>
+    </div>
+    <div class="card"><h3>Sides</h3>
+      <div class="item"><div>Fried plantain</div><span class="price">J$500</span></div>
+      <div class="item"><div>Festival (3)</div><span class="price">J$450</span></div>
+      <div class="item"><div>Steamed vegetables</div><span class="price">J$600</span></div>
+    </div>
+    <div class="card"><h3>Drinks</h3>
+      <div class="item"><div>Sorrel</div><span class="price">J$400</span></div>
+      <div class="item"><div>Ginger beer</div><span class="price">J$400</span></div>
+      <div class="item"><div>Fresh juice</div><span class="price">J$550</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="visit"><div class="wrap split">
+  <div>
+    <h2>Come hungry</h2>
+    <p class="sub">Add your address, a map link and parking notes here so customers can find you fast.</p>
+    <ul class="info">
+      <li><strong>Address:</strong> 12 Example Road, Kingston</li>
+      <li><strong>Hours:</strong> Mon to Sat, 11AM to 8PM</li>
+      <li><strong>Phone:</strong> (876) 555-0100</li>
+      <li><strong>Takeaway and delivery</strong> available</li>
+    </ul>
+  </div>
+  <div class="ph r16" data-slot="Photo: dining area or the kitchen team" style="aspect-ratio:4/3;--ph-a:#e8dccd;--ph-b:#b89c80"><img src="https://images.pexels.com/photos/2504911/pexels-photo-2504911.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="The dining area at Blue Hill Kitchen" loading="lazy" onerror="this.remove()"></div>
+</div></section>
+
+<section class="band" id="order"><div class="wrap">
+  <h2>Hungry now?</h2>
+  <p>Send your order on WhatsApp and we'll confirm the time.</p>
+  <a class="btn" style="background:#fff;color:var(--leaf)" href="#order">Order on WhatsApp</a>
+</div></section>
+<footer><div class="wrap">© Blue Hill Kitchen (sample). Website template by WEBCO.</div></footer>
+</body>
+</html>

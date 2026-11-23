@@ -1,883 +1,368 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WEBCO | Web Design & Development</title>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-
-      /* === DESIGN PALETTE === */
-      --color-primary: #072B6B;
-      --color-secondary: #2E7BFF;
-      --color-background: #F5F7FB;
-      --color-surface: #FFFFFF;
-      --color-text: #111827;
-      --color-text-muted: #6B7280;
-      --color-border: #E5E7EB;
-      --color-shadow: rgba(0, 0, 0, 0.08);
-
-      /* === TYPOGRAPHY === */
-      --font-display: 'Montserrat', sans-serif;
-      --font-body: 'Space Grotesk', sans-serif;
-
-      /* === SPACING SCALE === */
-      --space-xs: 4px;
-      --space-sm: 8px;
-      --space-md: 16px;
-      --space-lg: 32px;
-      --space-xl: 64px;
-      --space-2xl: 128px;
-
-      --radius-md: 16px;
-      --radius-lg: 24px;
-      --transition: all 0.3s ease;
-      --max-width: 1200px;
-    }
-
-    /* === GLOBAL RESET === */
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--color-background);
-      color: var(--color-text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    ul {
-      list-style: none;
-    }
-
-    .container {
-      width: min(90%, var(--max-width));
-      margin-inline: auto;
-    }
-
-    section {
-      padding: var(--space-2xl) 0;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 5vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -1px;
-      margin-bottom: var(--space-md);
-      color: var(--color-primary);
-      text-align: center;
-    }
-
-    .section-subtitle {
-      color: var(--color-text-muted);
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto var(--space-xl);
-      font-size: 1.05rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 28px;
-      border-radius: 999px;
-      font-weight: 600;
-      transition: var(--transition);
-      border: 2px solid transparent;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--color-secondary);
-      color: white;
-      box-shadow: 0 10px 20px rgba(46, 123, 255, 0.2);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      background: #1e66dd;
-    }
-
-    .btn-outline {
-      border-color: var(--color-primary);
-      color: var(--color-primary);
-      background: transparent;
-    }
-
-    .btn-outline:hover {
-      background: var(--color-primary);
-      color: white;
-    }
-
-    .fade-in {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Focus Accessibility */
-
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    textarea:focus-visible {
-      outline: 3px solid var(--color-secondary);
-      outline-offset: 4px;
-    }
-
-    /* === NAV === */
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      backdrop-filter: blur(12px);
-      background: rgba(245, 247, 251, 0.75);
-      border-bottom: 1px solid rgba(255,255,255,0.2);
-    }
-
-    nav {
-      height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* === LOGO SWAP AREA === */
-    #logo {
-      font-family: var(--font-display);
-      font-size: 1.8rem;
-      font-weight: 800;
-      letter-spacing: -1px;
-      color: var(--color-primary);
-    }
-
-    #logo span {
-      color: var(--color-secondary);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: var(--space-lg);
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: var(--color-text-muted);
-      font-weight: 500;
-      transition: var(--transition);
-    }
-
-    .nav-links a:hover {
-      color: var(--color-primary);
-    }
-
-    .mobile-toggle {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1.5rem;
-    }
-
-    /* === HERO === */
-
-    .hero {
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-xl);
-      align-items: center;
-    }
-
-    .hero-content h1 {
-      font-family: var(--font-display);
-      font-size: clamp(3rem, 7vw, 5.5rem);
-      line-height: 1.05;
-      font-weight: 800;
-      color: var(--color-primary);
-      letter-spacing: -3px;
-      margin-bottom: var(--space-lg);
-    }
-
-    .hero-content h1 span {
-      color: var(--color-secondary);
-    }
-
-    .hero-content p {
-      max-width: 620px;
-      color: var(--color-text-muted);
-      font-size: 1.15rem;
-      margin-bottom: var(--space-lg);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-    }
-
-    .hero-card {
-      background: var(--color-surface);
-      border-radius: var(--radius-lg);
-      padding: var(--space-xl);
-      box-shadow: 0 20px 50px var(--color-shadow);
-      border: 1px solid var(--color-border);
-    }
-
-    .hero-card img {
-      border-radius: 16px;
-      margin-bottom: var(--space-lg);
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-md);
-      margin-top: var(--space-lg);
-    }
-
-    .stat {
-      text-align: center;
-    }
-
-    .stat h3 {
-      font-size: 2rem;
-      color: var(--color-primary);
-      font-family: var(--font-display);
-    }
-
-    .stat p {
-      font-size: 0.9rem;
-      color: var(--color-text-muted);
-    }
-
-    /* === ABOUT === */
-
-    .about-grid {
-      display: grid;
-      gap: var(--space-xl);
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      align-items: center;
-    }
-
-    .about-card {
-      background: white;
-      padding: var(--space-xl);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--color-border);
-      box-shadow: 0 15px 35px rgba(0,0,0,0.04);
-    }
-
-    .about-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      margin-bottom: var(--space-md);
-      color: var(--color-primary);
-    }
-
-    .about-card p {
-      color: var(--color-text-muted);
-    }
-
-    /* === SERVICES === */
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: var(--space-lg);
-    }
-
-    .service-card {
-      background: var(--color-surface);
-      padding: var(--space-xl);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--color-border);
-      transition: var(--transition);
-    }
-
-    .service-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-    }
-
-    .service-icon {
-      width: 70px;
-      height: 70px;
-      border-radius: 18px;
-      background: rgba(46, 123, 255, 0.12);
-      display: grid;
-      place-items: center;
-      font-size: 2rem;
-      margin-bottom: var(--space-lg);
-    }
-
-    .service-card h3 {
-      font-family: var(--font-display);
-      margin-bottom: var(--space-md);
-      color: var(--color-primary);
-    }
-
-    .service-card p {
-      color: var(--color-text-muted);
-    }
-
-    /* === TESTIMONIALS === */
-
-    .testimonials-grid {
-      display: grid;
-      gap: var(--space-lg);
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    }
-
-    .testimonial {
-      background: white;
-      padding: var(--space-xl);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--color-border);
-      position: relative;
-    }
-
-    .testimonial::before {
-      content: "“";
-      position: absolute;
-      top: 10px;
-      right: 20px;
-      font-size: 5rem;
-      color: rgba(46, 123, 255, 0.08);
-      font-family: serif;
-    }
-
-    .testimonial p {
-      color: var(--color-text-muted);
-      margin-bottom: var(--space-lg);
-    }
-
-    .testimonial h4 {
-      color: var(--color-primary);
-      font-family: var(--font-display);
-    }
-
-    /* === CONTACT === */
-
-    .contact-wrapper {
-      display: grid;
-      gap: var(--space-xl);
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      align-items: start;
-    }
-
-    .contact-info,
-    .contact-form {
-      background: white;
-      padding: var(--space-xl);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--color-border);
-    }
-
-    .contact-item {
-      margin-bottom: var(--space-lg);
-    }
-
-    .contact-item h4 {
-      margin-bottom: var(--space-xs);
-      color: var(--color-primary);
-      font-family: var(--font-display);
-    }
-
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    input,
-    textarea {
-      width: 100%;
-      border: 1px solid var(--color-border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      font-family: inherit;
-      background: #fafafa;
-    }
-
-    textarea {
-      min-height: 140px;
-      resize: vertical;
-    }
-
-    /* === FOOTER === */
-
-    footer {
-      background: var(--color-primary);
-      color: rgba(255,255,255,0.8);
-      padding: var(--space-xl) 0;
-      text-align: center;
-    }
-
-    footer p {
-      font-size: 0.95rem;
-    }
-
-    /* === RESPONSIVE === */
-
-    @media (min-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1.1fr 0.9fr;
-      }
-    }
-
-    @media (max-width: 768px) {
-
-      .nav-links {
-        position: absolute;
-        top: 80px;
-        left: 0;
-        right: 0;
-        background: rgba(255,255,255,0.98);
-        flex-direction: column;
-        padding: var(--space-lg);
-        display: none;
-        border-bottom: 1px solid var(--color-border);
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .mobile-toggle {
-        display: block;
-      }
-
-      section {
-        padding: var(--space-xl) 0;
-      }
-
-      .hero {
-        padding-top: var(--space-xl);
-      }
-
-      .hero-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-    }
-
-  </style>
-</head>
-<body>
-
-  <!-- === NAV === -->
-
-  <header>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>WEBCO Demo Site</title>
+<meta name="description" content="WEBCO builds fast, mobile-friendly websites for Jamaican businesses. Web design, online stores and custom web apps in Kingston. Get a free website audit and quote.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1b14">
+<meta name="geo.region" content="JM-01">
+<meta name="geo.placename" content="Kingston, Jamaica">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Web Design Jamaica | WEBCO, Kingston Website Developer">
+<meta property="og:description" content="Fast, mobile-friendly websites that bring Jamaican businesses more customers. Free website audit.">
+<meta property="og:locale" content="en_JM">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b14'/%3E%3Ctext x='32' y='43' font-size='34' font-weight='900' text-anchor='middle' fill='%23f5b800' font-family='Arial'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "WEBCO",
+  "description": "Web design, e-commerce websites and custom web applications for businesses in Jamaica.",
+  "url": "https://webcojm.com/",
+  "telephone": "+1-876-299-7567",
+  "email": "hello@webcojm.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kingston",
+    "addressCountry": "JM"
+  },
+  "areaServed": { "@type": "Country", "name": "Jamaica" },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "opens": "09:00",
+    "closes": "18:00"
+  },
+  "serviceType": ["Web design","Web development","E-commerce websites","Web applications","Local SEO"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"How much does a website cost in Jamaica?","acceptedAnswer":{"@type":"Answer","text":"It depends on the number of pages and features you need. After a short chat on WhatsApp or a call, WEBCO sends a fixed quote so you know the full cost before we start."}},
+    {"@type":"Question","name":"How long does it take to build a business website?","acceptedAnswer":{"@type":"Answer","text":"Most business websites take two to four weeks, depending on how quickly we receive your text, photos and logo. Larger online stores and web applications take longer."}},
+    {"@type":"Question","name":"Will my website show up on Google?","acceptedAnswer":{"@type":"Answer","text":"Every site we build includes the on-page SEO basics: keyword-focused titles, fast loading, mobile layout, a sitemap and local business markup. We also guide you through setting up Google Business Profile. Rankings take time and no one can honestly guarantee a position."}},
+    {"@type":"Question","name":"Can I take orders or bookings through my website?","acceptedAnswer":{"@type":"Answer","text":"Yes. We can build an online store, a booking form, or a simple WhatsApp ordering flow, depending on what suits your customers."}},
+    {"@type":"Question","name":"Do you work with businesses outside Kingston?","acceptedAnswer":{"@type":"Answer","text":"Yes. WEBCO is based in Kingston and works with businesses across Jamaica, including Montego Bay, Spanish Town, Mandeville and Ocho Rios, as well as Jamaican businesses abroad."}}
+  ]
+}
+</script>
+
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="WEBCO home">WEB<span>CO</span></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="web-design-jamaica.html">Web Design</a></li>
+      <li><a href="ecommerce-website-jamaica.html">Online Stores</a></li>
+      <li><a href="web-applications-jamaica.html">Web Apps</a></li>
+      <li><a href="templates.html">Templates</a></li>
+      <li><a href="#how-it-works">How it works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="btn btn-primary" href="#contact">Get a Free Quote</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Kingston, Jamaica · Web design &amp; development</span>
+        <h1>Web design in Jamaica that brings you customers, not just a pretty page</h1>
+        <p class="lead">WEBCO builds fast, mobile-friendly websites for Jamaican businesses, set up to be found on Google and to turn visitors into WhatsApp messages, calls and orders.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="#contact">Get my free website audit</a>
+          <a class="btn btn-ghost" href="https://wa.me/18762997567?text=Hi%20WEBCO%2C%20I%27d%20like%20a%20quote%20for%20a%20website." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <img class="hero-img" src="images/hero-devices.svg" width="560" height="420" alt="A business website shown on a laptop and a phone, with a WhatsApp message, a star rating and a map pin">
+    </div>
+  </section>
+
+  <div class="trust">
     <div class="container">
-      <nav aria-label="Main navigation">
+      <ul>
+        <li>Based in Kingston</li>
+        <li>Mobile-first design</li>
+        <li>Built for Google search</li>
+        <li>Replies within 24 hours</li>
+      </ul>
+    </div>
+  </div>
 
-        <!-- === LOGO SWAP POINT === -->
-        <a href="#" id="logo">
-          WEB<span>CO</span>
-        </a>
-
-        <button class="mobile-toggle" aria-label="Toggle Navigation">
-          ☰
-        </button>
-
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#testimonials">Testimonials</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a class="btn btn-primary" href="#contact">Get Started</a></li>
+  <section class="section">
+    <div class="container img-split">
+      <img src="images/storefront.svg" width="600" height="420" alt="A local shop with a striped awning and a search result card showing the shop" loading="lazy">
+      <div>
+        <span class="eyebrow">Why a website</span>
+        <h2>Customers look you up before they visit</h2>
+        <p class="lead">Most people check a phone before they call, walk in or place an order. If you don't show up, or your page is slow or hard to read, they move on to the next business.</p>
+        <ul class="why-list">
+          <li>Show up when people search for what you sell, in your area.</li>
+          <li>Give customers your hours, prices and location in seconds.</li>
+          <li>Turn visits into WhatsApp messages, calls and orders.</li>
         </ul>
-
-      </nav>
+        <a class="btn btn-primary" href="#contact">Get a free website audit</a>
+      </div>
     </div>
-  </header>
+  </section>
 
-  <main>
-
-    <!-- === HERO === -->
-
-    <section class="hero">
-      <div class="container hero-grid">
-
-        <div class="hero-content fade-in">
-          <h1>
-            Building websites that help businesses <span>grow.</span>
-          </h1>
-
-          <p>
-            WEBCO helps modern businesses create fast, professional, and
-            conversion-focused websites. From custom web design to powerful
-            web applications, we build digital experiences that elevate your
-            brand and bring in more customers.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">
-              Start Your Project
-            </a>
-
-            <a href="#services" class="btn btn-outline">
-              Explore Services
-            </a>
-          </div>
-
-          <div class="hero-stats">
-            <div class="stat">
-              <h3>50+</h3>
-              <p>Projects Completed</p>
-            </div>
-
-            <div class="stat">
-              <h3>99%</h3>
-              <p>Client Satisfaction</p>
-            </div>
-
-            <div class="stat">
-              <h3>24/7</h3>
-              <p>Support Available</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-card fade-in">
-
-          <!-- Replace image with your own screenshot/mockup -->
-          <img
-            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop"
-            alt="Modern business website dashboard"
-            loading="lazy"
-          />
-
-          <h3 style="font-family: var(--font-display); color: var(--color-primary); margin-bottom: 12px;">
-            Modern Web Solutions
-          </h3>
-
-          <p style="color: var(--color-text-muted);">
-            Professional websites designed for speed, mobile responsiveness,
-            SEO performance, and real business growth.
-          </p>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- === ABOUT === -->
-
-    <section id="about">
-      <div class="container">
-
-        <div class="fade-in">
-          <h2 class="section-title">
-            About WEBCO
-          </h2>
-
-          <p class="section-subtitle">
-            We partner with businesses that want more than just a website.
-            We create digital platforms that build trust, attract customers,
-            and help brands scale online.
-          </p>
-        </div>
-
-        <div class="about-grid">
-
-          <article class="about-card fade-in">
-            <h3>Who We Are</h3>
-
-            <p>
-              WEBCO is a modern web development agency focused on helping
-              businesses establish a strong digital presence through clean
-              design, responsive development, and strategic user experience.
-            </p>
-          </article>
-
-          <article class="about-card fade-in">
-            <h3>What We Do</h3>
-
-            <p>
-              From landing pages and business websites to custom web apps,
-              we create tailored solutions that match your goals and connect
-              with your audience across all devices.
-            </p>
-          </article>
-
-          <article class="about-card fade-in">
-            <h3>Why Clients Choose Us</h3>
-
-            <p>
-              We combine strong UI design, performance-focused development,
-              and reliable communication to deliver websites that look
-              professional and perform exceptionally.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- === SERVICES === -->
-
-    <section id="services">
-      <div class="container">
-
-        <div class="fade-in">
-          <h2 class="section-title">
-            Services
-          </h2>
-
-          <p class="section-subtitle">
-            Everything your business needs to stand out online and convert
-            visitors into customers.
-          </p>
-        </div>
-
-        <div class="services-grid">
-
-          <article class="service-card fade-in">
-            <div class="service-icon">💻</div>
-
-            <h3>Web Design</h3>
-
-            <p>
-              Modern, visually engaging website designs built to strengthen
-              your brand and improve customer trust.
-            </p>
-          </article>
-
-          <article class="service-card fade-in">
-            <div class="service-icon">⚡</div>
-
-            <h3>Web Applications</h3>
-
-            <p>
-              Custom-built platforms and tools tailored to your workflow,
-              customers, and operational needs.
-            </p>
-          </article>
-
-          <article class="service-card fade-in">
-            <div class="service-icon">📱</div>
-
-            <h3>Responsive Development</h3>
-
-            <p>
-              Fully responsive experiences optimized for mobile, tablet,
-              desktop, and every screen in between.
-            </p>
-          </article>
-
-          <article class="service-card fade-in">
-            <div class="service-icon">🚀</div>
-
-            <h3>SEO Optimization</h3>
-
-            <p>
-              Performance-focused websites structured to improve visibility,
-              loading speed, and search engine ranking.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- === TESTIMONIALS === -->
-
-    <section id="testimonials">
-      <div class="container">
-
-        <div class="fade-in">
-          <h2 class="section-title">
-            Client Feedback
-          </h2>
-
-          <p class="section-subtitle">
-            Businesses trust WEBCO to create websites that look professional
-            and deliver measurable results.
-          </p>
-        </div>
-
-        <div class="testimonials-grid">
-
-          <article class="testimonial fade-in">
-            <p>
-              WEBCO transformed our online presence completely. The new
-              website feels premium, loads incredibly fast, and helped us
-              attract more customer inquiries within weeks.
-            </p>
-
-            <h4>— Kingston Business Owner</h4>
-          </article>
-
-          <article class="testimonial fade-in">
-            <p>
-              The communication and professionalism were excellent from start
-              to finish. The site looks modern and works perfectly on mobile.
-            </p>
-
-            <h4>— Local Startup Founder</h4>
-          </article>
-
-          <article class="testimonial fade-in">
-            <p>
-              We needed a custom web solution for our business operations and
-              WEBCO delivered exactly what we envisioned. Highly recommended.
-            </p>
-
-            <h4>— Growing Enterprise Client</h4>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- === CONTACT === -->
-
-    <section id="contact">
-      <div class="container">
-
-        <div class="fade-in">
-          <h2 class="section-title">
-            Let’s Build Something Great
-          </h2>
-
-          <p class="section-subtitle">
-            Ready to launch your next project? Reach out and let’s discuss
-            how WEBCO can help your business grow online.
-          </p>
-        </div>
-
-        <div class="contact-wrapper">
-
-          <div class="contact-info fade-in">
-
-            <div class="contact-item">
-              <h4>Phone</h4>
-              <p>+1 (876) 299-7567</p>
-            </div>
-
-            <div class="contact-item">
-              <h4>Email</h4>
-              <p>geovaninotice@gmail.com</p>
-            </div>
-
-            <div class="contact-item">
-              <h4>Location</h4>
-              <p>Kingston, Jamaica</p>
-            </div>
-
-            <div class="contact-item">
-              <h4>Availability</h4>
-              <p>Monday – Saturday | 9AM – 6PM</p>
-            </div>
-
-          </div>
-
-          <div class="contact-form fade-in">
-
-            <form>
-              <input type="text" placeholder="Your Name" required />
-
-              <input type="email" placeholder="Your Email" required />
-
-              <input type="text" placeholder="Business Name" />
-
-              <textarea placeholder="Tell us about your project"></textarea>
-
-              <button type="submit" class="btn btn-primary">
-                Send Inquiry
-              </button>
-            </form>
-
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- === FOOTER === -->
-
-  <footer>
+  <section class="section" id="services">
     <div class="container">
-      <p>
-        © 2026 WEBCO — Web Design & Development. All rights reserved.
-      </p>
+      <div class="center">
+        <span class="eyebrow">What we build</span>
+        <h2>Website services for Jamaican businesses</h2>
+        <p class="lead">Pick the service that fits where your business is today. Each one includes SEO basics and a clear way for customers to contact you.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img class="svc-img" src="images/service-web.svg" width="400" height="260" alt="Illustration of a business website design" loading="lazy">
+          <h3>Business website design</h3>
+          <p>A professional, fast website that shows what you offer, builds trust and makes it easy to call, message or visit you.</p>
+          <a class="more" href="web-design-jamaica.html">Web design in Jamaica →</a>
+        </article>
+        <article class="card">
+          <img class="svc-img" src="images/service-store.svg" width="400" height="260" alt="Illustration of an online store with product cards and a shopping cart" loading="lazy">
+          <h3>Online stores</h3>
+          <p>Sell products or take bookings online, with a layout that works on the phones most of your customers use.</p>
+          <a class="more" href="ecommerce-website-jamaica.html">E-commerce websites in Jamaica →</a>
+        </article>
+        <article class="card">
+          <img class="svc-img" src="images/service-app.svg" width="400" height="260" alt="Illustration of a custom web application dashboard" loading="lazy">
+          <h3>Custom web applications</h3>
+          <p>Dashboards, booking systems, customer portals and internal tools built around how your business actually works.</p>
+          <a class="more" href="web-applications-jamaica.html">Web applications in Jamaica →</a>
+        </article>
+      </div>
     </div>
-  </footer>
+  </section>
 
-  <!-- === JAVASCRIPT === -->
+  <section class="section" id="templates">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">Sample designs</span>
+        <h2>See how your business could look online</h2>
+        <p class="lead">Sample websites for common Jamaican businesses. Open any one to preview it on desktop and phone.</p>
+      </div>
+      <div class="grid grid-3">
+        <a class="tpl-card" href="templates.html#restaurant">
+          <div class="scaled" data-w="1280" data-h="800"><iframe src="templates/restaurant.html" title="Restaurant template preview" loading="lazy" tabindex="-1"></iframe></div>
+          <div><h3>Restaurant</h3><p>Menu, hours and WhatsApp ordering.</p></div>
+          <span class="more">View live preview →</span>
+        </a>
+        <a class="tpl-card" href="templates.html#contractor">
+          <div class="scaled" data-w="1280" data-h="800"><iframe src="templates/contractor.html" title="Contractor template preview" loading="lazy" tabindex="-1"></iframe></div>
+          <div><h3>Contractor</h3><p>Services, process and a quote form.</p></div>
+          <span class="more">View live preview →</span>
+        </a>
+        <a class="tpl-card" href="templates.html#barbershop">
+          <div class="scaled" data-w="1280" data-h="800"><iframe src="templates/barbershop.html" title="Barbershop template preview" loading="lazy" tabindex="-1"></iframe></div>
+          <div><h3>Barbershop</h3><p>Prices, hours and booking.</p></div>
+          <span class="more">View live preview →</span>
+        </a>
+        <a class="tpl-card" href="templates.html#boutique-shop">
+          <div class="scaled" data-w="1280" data-h="800"><iframe src="templates/boutique-shop.html" title="Online shop template preview" loading="lazy" tabindex="-1"></iframe></div>
+          <div><h3>Online shop</h3><p>Products, delivery and cart.</p></div>
+          <span class="more">View live preview →</span>
+        </a>
+        <a class="tpl-card" href="templates.html#photographer-portfolio">
+          <div class="scaled" data-w="1280" data-h="800"><iframe src="templates/photographer-portfolio.html" title="Portfolio template preview" loading="lazy" tabindex="-1"></iframe></div>
+          <div><h3>Portfolio</h3><p>A clean gallery for creatives.</p></div>
+          <span class="more">View live preview →</span>
+        </a>
+        <div class="tpl-cta">
+          <h3>Your business here</h3>
+          <p>Tell us what you do and we'll design a site that fits.</p>
+          <a class="btn btn-gold" href="#contact">Get a free quote</a>
+        </div>
+      </div>
+      <p class="center" style="margin-top:1.6rem"><a class="btn btn-ghost" href="templates.html">Explore all templates</a></p>
+    </div>
+  </section>
 
-  <script>
+  <section class="section soft">
+    <div class="container center">
+      <span class="eyebrow">Who we help</span>
+      <h2>Built for local businesses that want more enquiries</h2>
+      <p class="lead">If customers search for you online, or should be able to, a good website pays for itself.</p>
+      <div class="tags">
+        <span>Restaurants &amp; cafés</span>
+        <span>Contractors &amp; trades</span>
+        <span>Salons &amp; barbers</span>
+        <span>Retail shops</span>
+        <span>Professional services</span>
+        <span>Schools &amp; lessons</span>
+        <span>Event &amp; tour operators</span>
+        <span>Startups</span>
+      </div>
+    </div>
+  </section>
 
-    /* === MOBILE NAV === */
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">How it works</span>
+        <h2>From first message to live website</h2>
+      </div>
+      <div class="grid grid-4 steps">
+        <div class="step"><h3>Quick chat</h3><p>Tell us about your business and goals on WhatsApp or a short call. No pressure.</p></div>
+        <div class="step"><h3>Fixed quote</h3><p>You get a clear price and timeline in writing before any work starts.</p></div>
+        <div class="step"><h3>Design &amp; build</h3><p>We design, build and test on phone, tablet and desktop. You review and request changes.</p></div>
+        <div class="step"><h3>Launch &amp; get found</h3><p>We publish, set up Google Search Console and guide your Google Business Profile.</p></div>
+      </div>
+    </div>
+  </section>
 
-    const toggle = document.querySelector('.mobile-toggle');
-    const navLinks = document.querySelector('.nav-links');
+  <section class="section soft">
+    <div class="container">
+      <div class="offer">
+        <div>
+          <span class="eyebrow" style="color:var(--gold)">Limited founding-client offer</span>
+          <h2>Get a discounted website and help us build our portfolio</h2>
+          <p>We're opening a few spots for Jamaican businesses at a reduced rate. In return, we ask for your honest feedback and permission to show the finished site as a case study.</p>
+          <ul>
+            <li>Full website build with SEO basics</li>
+            <li>Mobile-friendly and fast loading</li>
+            <li>Google Business Profile setup guidance</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn-gold" href="#contact">Claim a founding spot</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    toggle.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-    });
+  <!--
+    ADD THESE WHEN YOU HAVE REAL ONES (do not publish placeholders):
 
-    /* === FADE IN ANIMATION === */
+    1) PORTFOLIO SECTION: 3 to 6 finished sites with a screenshot, client name,
+       what you did, and a link. This is the biggest trust boost for the site.
 
-    const fadeElements = document.querySelectorAll('.fade-in');
+    2) TESTIMONIALS SECTION: real quotes with the client's name, business and
+       (ideally) a photo, with their permission.
+  -->
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if(entry.isIntersecting){
-          entry.target.classList.add('visible');
-        }
-      });
-    }, {
-      threshold: 0.15
-    });
+  <section class="section" id="packages">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">Packages</span>
+        <h2>Simple options, fixed quotes</h2>
+        <p class="lead">Message us with what you need and we'll send a clear price within 24 hours.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card pkg">
+          <h3>Starter site</h3>
+          <p>One-page or small site for new businesses.</p>
+          <ul><li>Up to 3 sections or pages</li><li>Mobile-friendly design</li><li>WhatsApp and call buttons</li><li>Basic on-page SEO</li></ul>
+          <a class="btn btn-ghost" href="#contact">Get a quote</a>
+        </article>
+        <article class="card pkg featured">
+          <span class="badge">Most popular</span>
+          <h3>Business site</h3>
+          <p>A full website designed to rank and convert.</p>
+          <ul><li>Up to 8 pages with service pages</li><li>Local SEO and Google Business guidance</li><li>Contact and quote form</li><li>Speed optimization and analytics</li></ul>
+          <a class="btn btn-primary" href="#contact">Get a quote</a>
+        </article>
+        <article class="card pkg">
+          <h3>Online store or custom app</h3>
+          <p>For selling online or automating your operations.</p>
+          <ul><li>Product catalogue or custom features</li><li>Orders, bookings or user accounts</li><li>Planning session included</li><li>Ongoing support options</li></ul>
+          <a class="btn btn-ghost" href="#contact">Get a quote</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    fadeElements.forEach((el) => observer.observe(el));
+  <section class="section soft" id="faq">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions Jamaican business owners ask</h2>
+      </div>
+      <div class="faq">
+        <details><summary>How much does a website cost in Jamaica?</summary><p>It depends on the number of pages and features you need. After a short chat on WhatsApp or a call, we send a fixed quote so you know the full cost before we start.</p></details>
+        <details><summary>How long does it take to build a business website?</summary><p>Most business websites take two to four weeks, depending on how quickly we receive your text, photos and logo. Larger online stores and web applications take longer.</p></details>
+        <details><summary>Will my website show up on Google?</summary><p>Every site we build includes the on-page SEO basics: keyword-focused titles, fast loading, mobile layout, a sitemap and local business markup. We also guide you through setting up Google Business Profile. Rankings take time and no one can honestly guarantee a position.</p></details>
+        <details><summary>Can I take orders or bookings through my website?</summary><p>Yes. We can build an online store, a booking form, or a simple WhatsApp ordering flow, depending on what suits your customers.</p></details>
+        <details><summary>Do you work with businesses outside Kingston?</summary><p>Yes. WEBCO is based in Kingston and works with businesses across Jamaica, including Montego Bay, Spanish Town, Mandeville and Ocho Rios, as well as Jamaican businesses abroad.</p></details>
+      </div>
+    </div>
+  </section>
 
-  </script>
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="center">
+        <span class="eyebrow">Contact</span>
+        <h2>Get your free website audit and quote</h2>
+        <p class="lead">Tell us about your business. We'll reply within 24 hours (Monday to Saturday).</p>
+      </div>
+      <div class="contact-grid">
+        <ul class="contact-list">
+          <li><strong>WhatsApp (fastest)</strong><a href="https://wa.me/18762997567?text=Hi%20WEBCO%2C%20I%27d%20like%20a%20quote%20for%20a%20website." target="_blank" rel="noopener">+1 (876) 299-7567</a></li>
+          <li><strong>Phone</strong><a href="tel:+18762997567">+1 (876) 299-7567</a></li>
+          <li><strong>Email</strong><a href="mailto:hello@webcojm.com">hello@webcojm.com</a></li>
+          <li><strong>Location</strong>Kingston, Jamaica</li>
+          <li><strong>Hours</strong>Monday to Saturday, 9AM to 6PM</li>
+        </ul>
+        <form id="inquiry-form" novalidate>
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <label for="business">Business name</label>
+          <input id="business" name="business" type="text" autocomplete="organization">
+          <label for="service">What do you need?</label>
+          <select id="service" name="service">
+            <option>A new business website</option>
+            <option>A website redesign</option>
+            <option>An online store</option>
+            <option>A custom web application</option>
+            <option>A free website audit</option>
+          </select>
+          <label for="details">Anything else we should know?</label>
+          <textarea id="details" name="details"></textarea>
+          <button class="btn btn-primary" type="submit" style="width:100%">Send via WhatsApp</button>
+          <p class="form-note">This opens WhatsApp with your details filled in. Prefer email? Write to <a href="mailto:hello@webcojm.com">hello@webcojm.com</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
 
-</body>
-</html>
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div>
+      <a class="brand" href="index.html" style="color:#fff">WEB<span>CO</span></a>
+      <p style="margin-top:.6rem">Web design and development for Jamaican businesses. Based in Kingston.</p>
+    </div>
+    <div>
+      <h3>Services</h3>
+      <ul>
+        <li><a href="web-design-jamaica.html">Web design Jamaica</a></li>
+        <li><a href="ecommerce-website-jamaica.html">E-commerce websites</a></li>
+        <li><a href="web-applications-jamaica.html">Web applications</a></li><li><a href="templates.html">Website templates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="https://wa.me/18762997567" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="tel:+18762997567">+1 (876) 299-7567</a></li>
+        <li><a href="mailto:hello@webcojm.com">hello@webcojm.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container copy">© <span id="year">2026</span> WEBCO. All rights reserved.</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/18762997567?text=Hi%20WEBCO%2C%20I%27d%20like%20a%20quote%20for%20a%20website." target="_blank" rel="noopener" aria-label="Chat with WEBCO on WhatsApp">💬 WhatsApp us</a>
+
+<script src="script.js" defer></script>
+
+
+</body></html>

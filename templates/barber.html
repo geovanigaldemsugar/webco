@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharp Lineup Barbers | Sample barbershop template by WEBCO</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#121212;--panel:#1c1c1c;--ink:#f3efe6;--muted:#a9a396;--gold:#d9a521;--red:#c8372d;--line:#2e2e2e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Trebuchet MS",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.sample{background:#f5b800;color:#0d1b14;font:700 12px/1.4 system-ui,sans-serif;text-align:center;padding:.5rem 1rem}
+.sample a{color:#0d1b14}
+.wrap{width:min(1040px,100% - 2rem);margin-inline:auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;flex-wrap:wrap;gap:.6rem}
+.logo{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:1.05rem}
+.logo span{color:var(--gold)}
+nav ul{display:flex;gap:1.2rem;list-style:none;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase}
+nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--gold);color:#111;text-decoration:none;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;padding:.85rem 1.4rem;border-radius:4px}
+.btn.line{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;padding:2rem 0 3rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);margin:1rem 0 1.4rem;max-width:42ch}
+.hero svg{width:100%;max-width:300px;height:auto;margin-inline:auto;display:block}
+h2{font-size:1.5rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1.2rem}
+h2::after{content:"";display:block;width:56px;height:3px;background:var(--gold);margin-top:.5rem}
+.services{padding:1rem 0 3rem}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.row{display:flex;justify-content:space-between;gap:1rem;padding:1rem 1.2rem;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row h3{font-size:1rem}
+.row p{color:var(--muted);font-size:.88rem}
+.row .p{color:var(--gold);font-weight:800;white-space:nowrap}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;padding:0 0 3rem}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.4rem}
+.box li{list-style:none;display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.box li:last-child{border:0}
+.pole{height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 24px,#fff 24px 48px,#2455a4 48px 72px)}
+.cta{text-align:center;padding:3rem 1rem}
+.cta h2::after{margin-inline:auto}
+footer{font-size:.85rem;color:var(--muted);text-align:center;padding:1.4rem 0 2rem}
+@media (max-width:760px){.hero,.hours{grid-template-columns:1fr}nav ul{display:none}.hero svg{max-width:200px}}
+</style>
+</head>
+<body>
+<div class="sample">Sample template by WEBCO. Fictional business. <a href="../templates.html">&larr; All templates</a> &middot; <a href="../index.html#contact">Get a site like this for your business</a></div>
+<div class="pole"></div>
+<div class="wrap">
+  <nav>
+    <span class="logo">Sharp <span>Lineup</span> Barbers</span>
+    <ul><li><a href="#services">Services</a></li><li><a href="#hours">Hours</a></li><li><a href="#book">Book</a></li></ul>
+    <a class="btn" href="#book">Book a chair</a>
+  </nav>
+  <section class="hero">
+    <div>
+      <h1>Fresh cut. <span>Clean lines.</span> No waiting around.</h1>
+      <p>Fades, tapers, beard trims and kids' cuts. Book your slot online and walk in on time.</p>
+      <a class="btn" href="#book">Book now</a> <a class="btn line" href="#services">See services</a>
+    </div>
+    <svg viewBox="0 0 240 340" role="img" aria-label="Illustration of a barber pole and razor">
+      <rect x="86" y="30" width="68" height="250" rx="10" fill="#f3efe6"/>
+      <clipPath id="c"><rect x="86" y="30" width="68" height="250" rx="10"/></clipPath>
+      <g clip-path="url(#c)" fill="#c8372d"><path d="M70 60l110 50v34L70 94z"/><path d="M70 130l110 50v34l-110-50z"/><path d="M70 200l110 50v34l-110-50z"/></g>
+      <g clip-path="url(#c)" fill="#2455a4"><path d="M70 94l110 50v14L70 108z"/><path d="M70 164l110 50v14l-110-50z"/><path d="M70 234l110 50v14l-110-50z"/></g>
+      <rect x="78" y="14" width="84" height="22" rx="8" fill="#d9a521"/><rect x="78" y="274" width="84" height="22" rx="8" fill="#d9a521"/>
+      <circle cx="120" cy="2" r="0" fill="none"/>
+      <g transform="translate(150 300) rotate(-24)"><rect width="70" height="12" rx="4" fill="#a9a396"/><rect x="-26" y="2" width="30" height="8" rx="3" fill="#d9a521"/></g>
+    </svg>
+  </section>
+  <section class="services" id="services">
+    <h2>Services</h2>
+    <div class="list">
+      <div class="row"><div><h3>Signature fade</h3><p>Skin, low, mid or high with a sharp line-up.</p></div><span class="p">Sample price</span></div>
+      <div class="row"><div><h3>Taper and shape-up</h3><p>Clean, natural and easy to maintain.</p></div><span class="p">Sample price</span></div>
+      <div class="row"><div><h3>Beard trim and hot towel</h3><p>Shaped, trimmed and finished with a hot towel.</p></div><span class="p">Sample price</span></div>
+      <div class="row"><div><h3>Kids' cut</h3><p>Under 12, patient and quick.</p></div><span class="p">Sample price</span></div>
+    </div>
+  </section>
+  <section class="hours" id="hours">
+    <div class="box"><h2>Hours</h2><ul><li><span>Mon to Fri</span><span>9AM to 7PM</span></li><li><span>Saturday</span><span>8AM to 6PM</span></li><li><span>Sunday</span><span>Closed</span></li></ul></div>
+    <div class="box"><h2>Find us</h2><p style="color:var(--muted)">Your shop address here<br>Kingston, Jamaica</p><p style="margin-top:.8rem;color:var(--muted)">Walk-ins welcome when a chair is free. Booking guarantees your time.</p></div>
+  </section>
+</div>
+<section class="cta" id="book">
+  <h2>Book your chair</h2>
+  <p style="color:var(--muted);margin-bottom:1.2rem">Message us on WhatsApp with your preferred day and time.</p>
+  <a class="btn" href="#book">Message to book</a>
+</section>
+<footer>© Sharp Lineup Barbers (sample). Website template by WEBCO.</footer>
+</body>
+</html>

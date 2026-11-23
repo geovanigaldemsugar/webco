@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Island Thread Boutique (sample online shop template)</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root{--coral:#ff5a4f;--teal:#0e8f8a;--sun:#ffd24a;--ink:#17211f;--soft:#f3faf9}
+body{background:#fff;color:var(--ink)}
+header.top{border-bottom:1px solid #e3eeed}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-weight:900;font-size:1.3rem;color:var(--teal)}
+.logo b{color:var(--coral)}
+nav{display:flex;gap:1.4rem;font-weight:600;font-size:.92rem}
+.cart{background:var(--ink);color:#fff;padding:.4rem .9rem;border-radius:999px;font-size:.85rem;font-weight:700}
+.hero{background:linear-gradient(120deg,var(--teal),#0b6f6b);color:#fff;padding:3.4rem 0}
+.hero h1{font-size:clamp(2.1rem,5vw,3.3rem);font-weight:900;margin-bottom:1rem}
+.hero p{color:#d8f2f0;max-width:44ch;font-size:1.08rem}
+.btn.c{background:var(--coral);color:#fff}
+.btn.s{background:var(--sun);color:var(--ink)}
+h2{font-size:clamp(1.6rem,3.4vw,2.1rem);font-weight:900;margin-bottom:.4rem}
+.sub{color:#5b6b69;margin-bottom:1.6rem}
+.prod{border:1px solid #e1edec;border-radius:16px;overflow:hidden;background:#fff}
+.prod .body{padding:1rem 1.1rem 1.2rem}
+.prod h3{font-size:1rem;margin-bottom:.2rem}
+.prod .p{font-weight:900;color:var(--teal);margin-bottom:.7rem}
+.prod .btn{width:100%;padding:.6rem;font-size:.85rem;background:var(--ink);color:#fff}
+.perks{background:var(--soft)}
+.perk{text-align:center}
+.perk svg{width:44px;margin:0 auto .5rem}
+.perk h3{font-size:1rem;margin-bottom:.2rem}
+.perk p{color:#5b6b69;font-size:.9rem;margin:0}
+.news{background:var(--coral);color:#fff;text-align:center}
+.news h2{color:#fff}
+footer{background:var(--ink);color:#a8bab8;padding:2rem 0;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="ribbon"><span>Sample template by WEBCO. Products, prices and photos are placeholders.</span><a href="../index.html#contact" target="_top">Get a site like this →</a></div>
+<header class="top"><div class="wrap">
+  <div class="logo">Island <b>Thread</b></div>
+  <nav><a href="#shop">Shop</a><a href="#delivery">Delivery</a><a href="#contact">Contact</a></nav>
+  <span class="cart">Cart (0)</span>
+</div></header>
+
+<div class="hero"><div class="wrap split">
+  <div>
+    <h1>Bright pieces for everyday island life</h1>
+    <p>New arrivals every week. Order online or by WhatsApp, with delivery across Jamaica.</p>
+    <div class="row" style="margin-top:1.6rem"><a class="btn s" href="#shop">Shop new arrivals</a><a class="btn c" href="#contact">Order on WhatsApp</a></div>
+  </div>
+  <div class="ph r16" data-slot="Photo: model in a bright outfit (portrait)" style="aspect-ratio:4/5;--ph-a:#7fd0cb;--ph-b:#0b6f6b"><img src="https://images.pexels.com/photos/11059835/pexels-photo-11059835.jpeg?auto=compress&cs=tinysrgb&w=1600" referrerpolicy="no-referrer" alt="A model wearing a bright summer outfit" onerror="this.remove()"></div>
+</div></div>
+
+<section id="shop"><div class="wrap">
+  <h2>New arrivals</h2><p class="sub">Sample products. Add your own photos, names and prices.</p>
+  <div class="grid g4">
+    <div class="prod"><div class="ph" data-slot="Photo: tee on a plain background" style="aspect-ratio:1/1;--ph-a:#ffe9a8;--ph-b:#f2c24e"><img src="https://images.pexels.com/photos/12039633/pexels-photo-12039633.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="Printed beach tee" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Beach tee</h3><div class="p">J$3,500</div><a class="btn" href="#contact">Add to cart</a></div></div>
+    <div class="prod"><div class="ph" data-slot="Photo: sun dress" style="aspect-ratio:1/1;--ph-a:#c9efec;--ph-b:#7fc7c2"><img src="https://images.pexels.com/photos/15910518/pexels-photo-15910518.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="Sun dress" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Sun dress</h3><div class="p">J$6,800</div><a class="btn" href="#contact">Add to cart</a></div></div>
+    <div class="prod"><div class="ph" data-slot="Photo: straw tote bag" style="aspect-ratio:1/1;--ph-a:#ffd9d5;--ph-b:#f0a29a"><img src="https://images.pexels.com/photos/8093198/pexels-photo-8093198.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="Straw tote bag" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Straw tote</h3><div class="p">J$4,200</div><a class="btn" href="#contact">Add to cart</a></div></div>
+    <div class="prod"><div class="ph" data-slot="Photo: sun hat" style="aspect-ratio:1/1;--ph-a:#fff3c4;--ph-b:#e8cf7a"><img src="https://images.pexels.com/photos/22735354/pexels-photo-22735354.jpeg?auto=compress&cs=tinysrgb&w=1000" referrerpolicy="no-referrer" alt="Wide-brim sun hat" loading="lazy" onerror="this.remove()"></div><div class="body"><h3>Sun hat</h3><div class="p">J$2,900</div><a class="btn" href="#contact">Add to cart</a></div></div>
+  </div>
+</div></section>
+
+<section class="perks" id="delivery"><div class="wrap">
+  <div class="grid g3">
+    <div class="perk"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="12" width="26" height="18" rx="3" fill="#0e8f8a"/><path d="M30 18 h8 l4 6 v6 h-12z" fill="#ff5a4f"/><circle cx="12" cy="32" r="4" fill="#17211f"/><circle cx="34" cy="32" r="4" fill="#17211f"/></svg><h3>Island-wide delivery</h3><p>Add your delivery areas and fees.</p></div>
+    <div class="perk"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="#ffd24a"/><path d="M13 22 l6 6 l12 -13" stroke="#17211f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Easy exchanges</h3><p>Explain your return policy here.</p></div>
+    <div class="perk"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="10" width="34" height="24" rx="5" fill="#ff5a4f"/><path d="M5 16 h34" stroke="#fff" stroke-width="4"/></svg><h3>Pay your way</h3><p>Bank transfer, cash on delivery or card.</p></div>
+  </div>
+</div></section>
+
+<section class="news" id="contact"><div class="wrap">
+  <h2>Questions? Message us</h2><p>We reply on WhatsApp Monday to Saturday.</p>
+  <a class="btn s" href="#contact">Chat on WhatsApp</a>
+</div></section>
+<footer><div class="wrap">© Island Thread Boutique (sample). Website template by WEBCO.</div></footer>
+</body>
+</html>
