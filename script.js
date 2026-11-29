@@ -1,5 +1,5 @@
 (function () {
-  var WHATSAPP_NUMBER = "18762338758"; // change here if your WhatsApp number changes
+  var WHATSAPP_NUMBER = "18762997567"; // change here if your WhatsApp number changes
 
   // Mobile nav
   var toggle = document.querySelector(".nav-toggle");
