@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" role="img" aria-labelledby="t">
+<title id="t">Two phones showing a business app with a booking card, a notification and a bottom menu</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a8f4f"/><stop offset="1" stop-color="#f5b800"/></linearGradient></defs>
+<ellipse cx="210" cy="298" rx="170" ry="11" fill="#000" opacity=".18"/>
+<g transform="translate(60 20) rotate(-6 70 140)">
+<rect width="150" height="268" rx="26" fill="#0d1b14"/>
+<rect x="9" y="16" width="132" height="236" rx="18" fill="#ffffff"/>
+<rect x="55" y="7" width="40" height="6" rx="3" fill="#34483d"/>
+<rect x="18" y="28" width="114" height="62" rx="12" fill="url(#g)"/>
+<rect x="28" y="40" width="62" height="9" rx="4.5" fill="#fff"/>
+<rect x="28" y="56" width="44" height="7" rx="3.5" fill="#fff" opacity=".75"/>
+<rect x="28" y="70" width="36" height="12" rx="6" fill="#0d1b14"/>
+<rect x="18" y="100" width="54" height="52" rx="10" fill="#eef2ef"/>
+<rect x="78" y="100" width="54" height="52" rx="10" fill="#eef2ef"/>
+<circle cx="45" cy="120" r="9" fill="#0a8f4f"/><circle cx="105" cy="120" r="9" fill="#f5b800"/>
+<rect x="28" y="138" width="34" height="5" rx="2.5" fill="#c3cdc7"/><rect x="88" y="138" width="34" height="5" rx="2.5" fill="#c3cdc7"/>
+<rect x="18" y="162" width="114" height="30" rx="10" fill="#eef2ef"/>
+<rect x="28" y="173" width="70" height="7" rx="3.5" fill="#9fb0a6"/>
+<rect x="18" y="200" width="114" height="30" rx="15" fill="#25d366"/>
+<rect x="46" y="211" width="58" height="8" rx="4" fill="#fff"/>
+<g transform="translate(0 232)"><rect x="9" y="0" width="132" height="20" fill="#f4f7f5"/><circle cx="36" cy="10" r="4" fill="#0a8f4f"/><circle cx="75" cy="10" r="4" fill="#c3cdc7"/><circle cx="114" cy="10" r="4" fill="#c3cdc7"/></g>
+</g>
+<g transform="translate(240 56) rotate(5 60 120)">
+<rect width="126" height="226" rx="22" fill="#14281e"/>
+<rect x="8" y="14" width="110" height="198" rx="15" fill="#ffffff"/>
+<rect x="46" y="6" width="34" height="5" rx="2.5" fill="#34483d"/>
+<rect x="16" y="26" width="94" height="16" rx="8" fill="#eef2ef"/>
+<g fill="#0a8f4f"><rect x="18" y="56" width="40" height="40" rx="9"/></g>
+<rect x="64" y="60" width="44" height="7" rx="3.5" fill="#0d1b14"/><rect x="64" y="74" width="30" height="6" rx="3" fill="#9fb0a6"/>
+<rect x="18" y="106" width="40" height="40" rx="9" fill="#f5b800"/>
+<rect x="64" y="110" width="44" height="7" rx="3.5" fill="#0d1b14"/><rect x="64" y="124" width="30" height="6" rx="3" fill="#9fb0a6"/>
+<rect x="18" y="156" width="40" height="40" rx="9" fill="#0d1b14"/>
+<rect x="64" y="160" width="44" height="7" rx="3.5" fill="#0d1b14"/><rect x="64" y="174" width="30" height="6" rx="3" fill="#9fb0a6"/>
+</g>
+<g transform="translate(300 18)"><rect width="104" height="40" rx="20" fill="#fff" stroke="#c9d6ce" stroke-width="2"/><circle cx="22" cy="20" r="11" fill="#f5b800"/><path d="M22 14 v7 l5 3" stroke="#0d1b14" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="13" width="50" height="7" rx="3.5" fill="#0d1b14"/><rect x="40" y="25" width="34" height="6" rx="3" fill="#9fb0a6"/></g>
+</svg>
