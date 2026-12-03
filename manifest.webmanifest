@@ -1,0 +1,23 @@
+{
+  "name": "WEBCO | Web Design Jamaica",
+  "short_name": "WEBCO",
+  "description": "Web design, online stores and custom web apps for Jamaican businesses. Get a free website audit and quote.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d1b14",
+  "theme_color": "#0d1b14",
+  "lang": "en-JM",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Get a free quote", "short_name": "Quote", "url": "/#contact", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Sample websites", "short_name": "Templates", "url": "/templates.html", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

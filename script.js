@@ -128,3 +128,10 @@
     });
   }
 })();
+
+// Installable app: register the service worker (offline support, faster repeat visits)
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/sw.js").catch(function () {});
+  });
+}
